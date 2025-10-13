@@ -1,0 +1,168 @@
+---
+title: "Lab 3: Singing a Song"
+author: "Maile Yamasaki"
+format:
+ html:
+   theme: cosmo
+   embed-resources: true
+execute:
+ echo: true
+---
+Github Link: https://github.com/maileyamasaki/Week_3
+
+```{python}
+import pandas as pd
+import numpy as np
+xmas = pd.read_csv("https://www.dropbox.com/scl/fi/qxaslqqp5p08i1650rpc4/xmas.csv?rlkey=erdxi7jbh7pqf9fh4lv4cayp5&dl=1")
+```
+
+Function 1: pluralize_gift()
+```{python}
+def pluralize_gift(gift):
+  """
+  Returns plural of a noun
+  
+  Parameters
+  ----------
+  gift: str
+    A noun
+    
+  Return
+  ------
+  str
+    Plural version
+  """
+
+  if gift == "goose":
+    gift = gift.replace("oo", "ee")
+  elif gift == "lady":
+    gift = gift.replace("y", "ies")
+  else:
+    gift = gift + str("s")
+
+  return gift
+```
+
+Adding Column to Spell out Numbers:
+```{python}
+num_words = {1:"one", 2:"two", 3:"three", 4:"four", 5:"five", 6:"six", 7:"seven", 8:"eight", 9:"nine", 10:"ten", 11:"eleven", 12:"twelve"}
+
+xmas["Day.Word"] = xmas["Day"].map(num_words)
+```
+
+Function 2: make_phrase()
+
+```{python}
+def make_phrase(num, num_word, item, verb, adjective, location):
+  """
+  Creates line of the song. 
+  
+  Parameters
+  ----------
+  num: float
+    A number
+
+  num_word: str
+    A number written out
+
+  item: str
+    A noun
+
+  ver: str
+    A verb
+
+  adjective: str
+    An adjective
+
+  location: str
+    A noun         
+    
+  Return
+  ------
+  str
+    Line of the song
+  """
+  
+  verb = "" if pd.isna(verb) else str(verb)
+  adjective = "" if pd.isna(adjective) else str(adjective)
+  location = "" if pd.isna(location) else str(location)
+  item = "" if pd.isna(item) else str(item).strip()
+
+  if num > 1:
+    item = pluralize_gift(item)
+
+  if num == 1:
+    article = "an" if item[0].lower() in ["a","e","i","o","u"] else "a"
+  else:
+    article = str(num)
+
+  verse = str(xmas.loc[num - 1, "Day.Word"] if num != 1 else article) + " " + adjective + " " + item + " " + verb + " " + location
+
+  return(verse)
+```
+
+```{python}
+xmas["Full.Phrase"] = xmas.apply(lambda r: make_phrase(r["Day"], r["Day.in.Words"], r["Gift.Item"], r["Verb"], r["Adjective"], r["Location"]), axis=1)
+```
+
+Function 3: sing_song()
+```{python}
+def sing_song(df, day_num, phrase_col):
+  """
+  Creates entire song. 
+  
+  Parameters
+  ----------
+  df: dataframe
+    A dataset
+
+  day_num: int
+    A number indicating which day to sing about 
+
+  phrase_col: int
+    The name of a column in the dataset that contains the phrases for each day
+
+  Return
+  ------
+  str
+    Portion of song designated by the number chossen
+  """
+
+  num_word = df.loc[day_num - 1, "Day.in.Words"]
+  intro = "On the " + str(num_word) + " day of Christmas, my true love sent to me:"
+  
+  gifts = ""
+  for i in range(day_num, 0, -1):  
+      item = df.loc[i - 1, phrase_col]  
+      if pd.isna(item):
+          continue
+      item = str(item)
+
+      if gifts == "":                 
+          gifts = item
+      elif i == 1:                    
+          gifts = gifts + ", \nand " + item 
+      else:                           
+          gifts = gifts + ", \n" + item 
+  
+  return intro + " \n" + gifts
+
+#check
+text = sing_song(xmas, 3, "Full.Phrase")
+print(text)
+```
+
+Entire Song:
+```{python}
+text = sing_song(xmas, 12, "Full.Phrase")
+print(text)
+```
+
+```{python}
+xmas2 = pd.read_csv("https://www.dropbox.com/scl/fi/p9x9k8xwuzs9rhp582vfy/xmas_2.csv?rlkey=kvc3j3lmyn4opcidsrhcmrof1&dl=1")
+
+xmas2["Full.Phrase2"] = xmas2.apply(lambda r: make_phrase(r["Day"], r["Day.in.Words"], r["Gift.Item"], r["Verb"], r["Adjective"], r["Location"]), axis=1)
+
+text = sing_song(xmas2, 12, "Full.Phrase2")
+print(text)
+```
