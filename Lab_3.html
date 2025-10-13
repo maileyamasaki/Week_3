@@ -2202,14 +2202,14 @@ vertical-align: -.125em;
 </header>
 
 
-<p>Github Link:</p>
-<div id="63a9ef08" class="cell" data-execution_count="1">
+<p>Github Link: https://github.com/maileyamasaki/Week_3</p>
+<div id="b75491c5" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>xmas <span class="op">=</span> pd.read_csv(<span class="st">&quot;https://www.dropbox.com/scl/fi/qxaslqqp5p08i1650rpc4/xmas.csv?rlkey=erdxi7jbh7pqf9fh4lv4cayp5&amp;dl=1&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Function 1: pluralize_gift()</p>
-<div id="582a9724" class="cell" data-execution_count="2">
+<div id="d5c2e0f7" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pluralize_gift(gift):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">&quot;&quot;&quot;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">  Returns plural of a noun</span></span>
@@ -2235,13 +2235,13 @@ vertical-align: -.125em;
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> gift</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Adding Column to Spell out Numbers:</p>
-<div id="76d28813" class="cell" data-execution_count="3">
+<div id="249c732b" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>num_words <span class="op">=</span> {<span class="dv">1</span>:<span class="st">&quot;one&quot;</span>, <span class="dv">2</span>:<span class="st">&quot;two&quot;</span>, <span class="dv">3</span>:<span class="st">&quot;three&quot;</span>, <span class="dv">4</span>:<span class="st">&quot;four&quot;</span>, <span class="dv">5</span>:<span class="st">&quot;five&quot;</span>, <span class="dv">6</span>:<span class="st">&quot;six&quot;</span>, <span class="dv">7</span>:<span class="st">&quot;seven&quot;</span>, <span class="dv">8</span>:<span class="st">&quot;eight&quot;</span>, <span class="dv">9</span>:<span class="st">&quot;nine&quot;</span>, <span class="dv">10</span>:<span class="st">&quot;ten&quot;</span>, <span class="dv">11</span>:<span class="st">&quot;eleven&quot;</span>, <span class="dv">12</span>:<span class="st">&quot;twelve&quot;</span>}</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>xmas[<span class="st">&quot;Day.Word&quot;</span>] <span class="op">=</span> xmas[<span class="st">&quot;Day&quot;</span>].<span class="bu">map</span>(num_words)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Function 2: make_phrase()</p>
-<div id="d8924b92" class="cell" data-execution_count="4">
+<div id="88b1e2d3" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_phrase(num, num_word, item, verb, adjective, location):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">&quot;&quot;&quot;</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">  Creates line of the song. </span></span>
@@ -2289,11 +2289,11 @@ vertical-align: -.125em;
 <span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span>(verse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="5bc2ebbe" class="cell" data-execution_count="5">
+<div id="7a398ddd" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>xmas[<span class="st">&quot;Full.Phrase&quot;</span>] <span class="op">=</span> xmas.<span class="bu">apply</span>(<span class="kw">lambda</span> r: make_phrase(r[<span class="st">&quot;Day&quot;</span>], r[<span class="st">&quot;Day.in.Words&quot;</span>], r[<span class="st">&quot;Gift.Item&quot;</span>], r[<span class="st">&quot;Verb&quot;</span>], r[<span class="st">&quot;Adjective&quot;</span>], r[<span class="st">&quot;Location&quot;</span>]), axis<span class="op">=</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Function 3: sing_song()</p>
-<div id="a8afbed1" class="cell" data-execution_count="6">
+<div id="efcda2e1" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sing_song(df, day_num, phrase_col):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">&quot;&quot;&quot;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">  Creates entire song. </span></span>
@@ -2345,7 +2345,7 @@ and a  partridge  in a pear tree</code></pre>
 </div>
 </div>
 <p>Entire Song:</p>
-<div id="a91b27bd" class="cell" data-execution_count="7">
+<div id="ab7df418" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> sing_song(xmas, <span class="dv">12</span>, <span class="st">&quot;Full.Phrase&quot;</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -2364,7 +2364,7 @@ two turtle doves  ,
 and a  partridge  in a pear tree</code></pre>
 </div>
 </div>
-<div id="c940ca6e" class="cell" data-execution_count="8">
+<div id="f40a4dd4" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>xmas2 <span class="op">=</span> pd.read_csv(<span class="st">&quot;https://www.dropbox.com/scl/fi/p9x9k8xwuzs9rhp582vfy/xmas_2.csv?rlkey=kvc3j3lmyn4opcidsrhcmrof1&amp;dl=1&quot;</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>xmas2[<span class="st">&quot;Full.Phrase2&quot;</span>] <span class="op">=</span> xmas2.<span class="bu">apply</span>(<span class="kw">lambda</span> r: make_phrase(r[<span class="st">&quot;Day&quot;</span>], r[<span class="st">&quot;Day.in.Words&quot;</span>], r[<span class="st">&quot;Gift.Item&quot;</span>], r[<span class="st">&quot;Verb&quot;</span>], r[<span class="st">&quot;Adjective&quot;</span>], r[<span class="st">&quot;Location&quot;</span>]), axis<span class="op">=</span><span class="dv">1</span>)</span>
